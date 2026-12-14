@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Envy</title>
+    <meta name="description" content="Envy is a minimalist music player with synced lyrics and live audio visuals." />
+    <meta name="theme-color" content="#060913" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
+    <script>
+      // Apply stored theme before first paint to avoid a flash.
+      try {
+        if (localStorage.getItem('envy:theme') === 'light') document.documentElement.classList.remove('dark');
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="app" class="relative min-h-screen flex flex-col overflow-x-hidden">
+      <!-- p5.js ambient generative layer (Discover) -->
+      <div id="p5-bg-canvas" class="p5-host pointer-events-none fixed inset-0 z-0 opacity-85 transition-opacity duration-carousel-shift" aria-hidden="true"></div>
+      <div class="pointer-events-none fixed inset-0 z-0 ambient-radial-glow" aria-hidden="true"></div>
+
+      <header class="sticky top-0 md:relative z-30 w-full">
+        <!-- Desktop top bar -->
+        <nav aria-label="Primary navigation" class="hidden md:block w-full border-b border-outline-variant bg-surface/80 backdrop-blur-xl">
+          <div class="grid grid-cols-[auto_1fr_auto_auto_auto] items-stretch divide-x divide-outline-variant">
+            <a href="#/discover" class="flex items-center gap-gutter-sm px-gutter-lg py-gutter-md" aria-label="Envy home">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="text-on-surface shrink-0">
+                <rect x="2" y="9" width="2" height="6" rx="1" fill="currentColor" /><rect x="7" y="5" width="2" height="14" rx="1" fill="currentColor" /><rect x="12" y="2" width="2" height="20" rx="1" fill="currentColor" /><rect x="17" y="6" width="2" height="12" rx="1" fill="currentColor" /><rect x="21" y="10" width="2" height="4" rx="1" fill="currentColor" />
+              </svg>
+              <span class="font-headline text-title-sm tracking-widest uppercase">Envy</span>
+            </a>
+
+            <div class="flex items-center gap-gutter-xl px-gutter-xl py-gutter-md">
+              <a href="#/discover" data-route="discover" class="nav-tab">Discover</a>
+              <a href="#/search" data-route="search" class="nav-tab">Search</a>
+              <a href="#/visualizer" data-route="visualizer" class="nav-tab">Visualizer</a>
+              <a href="#/library" data-route="library" class="nav-tab">Library</a>
+            </div>
+
+            <div class="flex items-center px-gutter-lg py-gutter-sm">
+              <form role="search" data-search-form class="relative flex items-center w-56 lg:w-64 rounded-full bg-surface-container-low border border-outline-variant px-gutter-md py-gutter-xs focus-within:border-outline transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-sm text-on-surface-variant mr-gutter-sm" aria-hidden="true">search</span>
+                <input id="header-search" type="search" autocomplete="off" aria-label="Search tracks, artists, albums" placeholder="Search tracks, artists, albums…" class="w-full bg-transparent border-0 p-0 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none" />
+              </form>
+            </div>
+
+            <div class="flex items-center px-gutter-md py-gutter-sm">
+              <button type="button" data-action="theme" class="btn-icon" aria-label="Switch to light theme">
+                <span data-theme-icon class="material-symbols-outlined text-title-sm" aria-hidden="true">light_mode</span>
+              </button>
+            </div>
+
+            <div class="flex items-center px-gutter-lg py-gutter-sm">
+              <button type="button" data-action="fullscreen" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full bg-surface-container border border-outline-variant text-on-surface hover:bg-surface-container-high transition-colors duration-state-change" aria-label="Open fullscreen lyrics">
+                <span class="material-symbols-outlined text-title-sm" aria-hidden="true">fullscreen</span>
+                <span class="font-label text-label-md whitespace-nowrap hidden lg:inline">Fullscreen</span>
+              </button>
+            </div>
+          </div>
+        </nav>
+
+        <!-- Mobile header -->
+        <div class="md:hidden w-full border-b border-outline-variant bg-surface/85 backdrop-blur-xl">
+          <div class="flex items-center justify-between px-gutter-md py-gutter-sm">
+            <a href="#/discover" class="flex items-center gap-gutter-sm" aria-label="Envy home">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="text-on-surface shrink-0">
+                <rect x="2" y="9" width="2" height="6" rx="1" fill="currentColor" /><rect x="7" y="5" width="2" height="14" rx="1" fill="currentColor" /><rect x="12" y="2" width="2" height="20" rx="1" fill="currentColor" /><rect x="17" y="6" width="2" height="12" rx="1" fill="currentColor" /><rect x="21" y="10" width="2" height="4" rx="1" fill="currentColor" />
+              </svg>
+              <span class="font-headline text-title-sm tracking-widest uppercase">Envy</span>
+            </a>
+            <div class="flex items-center gap-gutter-sm">
+              <a href="#/search" class="btn-icon" aria-label="Search">
+                <span class="material-symbols-outlined text-title-sm" aria-hidden="true">search</span>
+              </a>
+              <button type="button" data-action="theme" class="btn-icon" aria-label="Switch to light theme">
+                <span data-theme-icon class="material-symbols-outlined text-title-sm" aria-hidden="true">light_mode</span>
+              </button>
+              <button type="button" data-action="fullscreen" class="btn-icon" aria-label="Open fullscreen visualizer">
+                <span class="material-symbols-outlined text-title-sm" aria-hidden="true">fullscreen</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main id="view" class="relative z-10 flex-1 flex flex-col" tabindex="-1"></main>
+
+      <!-- Desktop player dock -->
+      <footer id="player-dock" class="hidden md:block sticky bottom-0 z-30 w-full px-page-margin pb-gutter-lg pt-gutter-sm"></footer>
+
+      <!-- Mobile mini-player + bottom navigation -->
+      <div id="mobile-dock" class="md:hidden sticky bottom-0 z-30 w-full bg-surface-container/90 backdrop-blur-2xl border-t border-outline-variant pb-safe">
+        <div id="mini-player"></div>
+        <nav aria-label="Mobile navigation" class="grid grid-cols-4 items-center py-gutter-xs">
+          <a href="#/discover" data-route="discover" class="tab-mobile"><span class="material-symbols-outlined text-title-sm" aria-hidden="true">explore</span><span class="font-label text-label-md">Discover</span></a>
+          <a href="#/search" data-route="search" class="tab-mobile"><span class="material-symbols-outlined text-title-sm" aria-hidden="true">search</span><span class="font-label text-label-md">Search</span></a>
+          <a href="#/visualizer" data-route="visualizer" class="tab-mobile"><span class="material-symbols-outlined text-title-sm" aria-hidden="true">waves</span><span class="font-label text-label-md">Visualizer</span></a>
+          <a href="#/library" data-route="library" class="tab-mobile"><span class="material-symbols-outlined text-title-sm" aria-hidden="true">library_music</span><span class="font-label text-label-md">Library</span></a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Background full-audio engine: kept invisible (never shown in the UI) -->
+    <div id="yt-dock" aria-hidden="true" class="fixed -left-[9999px] top-0 w-px h-px opacity-0 pointer-events-none overflow-hidden">
+      <div id="yt-player-frame" style="width: 200px; height: 200px"></div>
+    </div>
+
+    <!-- Full Lyrics View -->
+    <div id="lyrics-root"></div>
+
+    <!-- Queue drawer -->
+    <div id="queue-root"></div>
+    <!-- Fullscreen visualizer -->
+    <div id="visualizer-root"></div>
+    <!-- Toasts -->
+    <div id="toasts" class="fixed z-[60] left-1/2 -translate-x-1/2 bottom-40 md:bottom-32 flex flex-col items-center gap-gutter-sm pointer-events-none" role="status" aria-live="polite"></div>
+
+    <audio id="audio" preload="none" crossorigin="anonymous"></audio>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

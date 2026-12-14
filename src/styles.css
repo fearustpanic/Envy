@@ -1,0 +1,344 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Envy design tokens (RGB channels for alpha support) ── */
+@layer base {
+  :root {
+    /* Light: twilight mist */
+    --c-primary: 15 23 42;
+    --c-on-primary: 244 246 250;
+    --c-secondary: 234 239 247;
+    --c-on-secondary: 15 23 42;
+    --c-background: 244 246 250;
+    --c-on-background: 15 23 42;
+    --c-surface: 244 246 250;
+    --c-surface-container-low: 234 239 247;
+    --c-surface-container: 225 232 244;
+    --c-surface-container-high: 214 224 240;
+    --c-surface-container-highest: 200 213 234;
+    --c-on-surface: 15 23 42;
+    --c-on-surface-variant: 71 85 105;
+    --c-outline: 148 163 184;
+    --c-outline-variant: 203 213 225;
+    --c-aurora-teal: 13 148 136;
+    --c-aurora-cyan: 2 132 199;
+    --c-aurora-violet: 99 102 241;
+    --c-aurora-magenta: 192 38 211;
+    color-scheme: light;
+  }
+
+  html.dark {
+    /* Dark (default): Night Aurora midnight sky */
+    --c-primary: 248 250 252;
+    --c-on-primary: 6 9 19;
+    --c-secondary: 13 18 32;
+    --c-on-secondary: 248 250 252;
+    --c-background: 6 9 19;
+    --c-on-background: 248 250 252;
+    --c-surface: 6 9 19;
+    --c-surface-container-low: 13 18 32;
+    --c-surface-container: 19 26 46;
+    --c-surface-container-high: 27 36 64;
+    --c-surface-container-highest: 36 48 82;
+    --c-on-surface: 248 250 252;
+    --c-on-surface-variant: 140 154 184;
+    --c-outline: 68 85 128;
+    --c-outline-variant: 32 41 69;
+    --c-aurora-teal: 46 230 166;
+    --c-aurora-cyan: 56 189 248;
+    --c-aurora-violet: 139 92 246;
+    --c-aurora-magenta: 232 121 249;
+    color-scheme: dark;
+  }
+
+  html,
+  body {
+    @apply bg-background text-on-surface font-body antialiased;
+  }
+
+  body {
+    @apply transition-colors duration-state-change;
+  }
+
+  ::selection {
+    @apply bg-primary text-on-primary;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-primary ring-offset-2 ring-offset-background;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+}
+
+@layer components {
+  .material-symbols-outlined {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    line-height: 1 !important;
+    overflow: hidden;
+    white-space: nowrap;
+    direction: ltr;
+    vertical-align: middle;
+    user-select: none;
+  }
+  .icon-fill {
+    font-variation-settings: 'FILL' 1;
+  }
+
+  /* Buttons from the reference component sheet */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-primary text-on-primary font-label text-label-md hover:opacity-90 active:scale-95 transition duration-state-change ease-state-change;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-surface-container/75 backdrop-blur-xl border border-outline-variant text-on-surface font-label text-label-md hover:bg-surface-container-high active:scale-95 transition duration-state-change ease-state-change;
+  }
+  .btn-icon {
+    @apply inline-flex items-center justify-center w-9 h-9 shrink-0 rounded-full bg-surface-container border border-outline-variant text-on-surface hover:bg-surface-container-high transition-colors duration-state-change ease-state-change;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center w-8 h-8 shrink-0 rounded-full text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change;
+  }
+  .btn-ghost[aria-pressed='true'] {
+    @apply text-on-surface;
+  }
+  .btn-ghost.is-accent[aria-pressed='true'] {
+    color: rgb(var(--c-aurora-teal));
+  }
+
+  .chip {
+    @apply px-gutter-md py-gutter-xs rounded-full font-label text-label-md whitespace-nowrap border border-outline-variant bg-surface-container text-on-surface-variant hover:text-on-surface transition-colors duration-state-change;
+  }
+  .chip[aria-pressed='true'] {
+    @apply bg-primary text-on-primary border-primary;
+  }
+
+  .panel {
+    @apply rounded-lg bg-surface-container-low border border-outline-variant;
+  }
+
+  .mono {
+    @apply font-mono text-mono-sm text-on-surface-variant tabular-nums;
+  }
+
+  .section-title {
+    @apply font-headline text-title-sm uppercase text-on-surface;
+  }
+
+  .nav-tab {
+    @apply font-label text-label-md uppercase text-on-surface-variant hover:text-on-surface pb-0.5 border-b border-transparent transition-colors duration-state-change ease-state-change;
+  }
+  .nav-tab[aria-current='page'] {
+    @apply text-on-surface;
+    border-color: rgb(var(--c-aurora-teal));
+  }
+
+  .tab-mobile {
+    @apply flex flex-col items-center justify-center gap-0.5 py-gutter-xs text-on-surface-variant transition-colors duration-state-change;
+  }
+  .tab-mobile[aria-current='page'] {
+    color: rgb(var(--c-aurora-teal));
+  }
+
+  .aurora-fill {
+    background: linear-gradient(90deg, rgb(var(--c-aurora-teal)), rgb(var(--c-aurora-cyan)), rgb(var(--c-aurora-violet)));
+  }
+
+  .track-row {
+    @apply w-full flex items-center justify-between gap-gutter-sm px-gutter-sm py-gutter-xs rounded-sm border border-transparent text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change text-left;
+  }
+  .track-row.is-active {
+    @apply bg-surface-container-high border-outline-variant text-on-surface;
+  }
+
+  .skeleton {
+    @apply bg-surface-container-high animate-pulse rounded-sm;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+/* ── Motion ── */
+@keyframes spinVinyl {
+  to { transform: rotate(360deg); }
+}
+.vinyl {
+  animation: spinVinyl 14s linear infinite;
+  animation-play-state: paused;
+}
+.vinyl.is-spinning {
+  animation-play-state: running;
+}
+
+@keyframes eqBar1 { 0%, 100% { height: 4px; } 50% { height: 13px; } }
+@keyframes eqBar2 { 0%, 100% { height: 12px; } 50% { height: 5px; } }
+@keyframes eqBar3 { 0%, 100% { height: 7px; } 50% { height: 14px; } }
+.eq-bar-1 { animation: eqBar1 0.85s ease-in-out infinite; }
+.eq-bar-2 { animation: eqBar2 0.7s ease-in-out infinite; }
+.eq-bar-3 { animation: eqBar3 0.95s ease-in-out infinite; }
+.eq-paused span { animation-play-state: paused; }
+
+@keyframes viewIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+.view-enter {
+  animation: viewIn 400ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vinyl, .eq-bar-1, .eq-bar-2, .eq-bar-3, .view-enter, .kinetic-line {
+    animation: none !important;
+    transition: none !important;
+    filter: none !important;
+  }
+}
+
+/* ── Kinetic Fullscreen Lyrics Card Typography ── */
+.kinetic-line {
+  transition:
+    transform 480ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity, filter;
+}
+.kinetic-line.is-past {
+  opacity: 0.34;
+  transform: translateY(-4px) scale(0.985);
+  filter: blur(0.6px);
+}
+.kinetic-line.is-active {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  filter: blur(0px);
+}
+.kinetic-line.is-next {
+  opacity: 0.56;
+  transform: translateY(5px) scale(0.99);
+  filter: blur(0.4px);
+}
+.kinetic-line.is-far {
+  opacity: 0.24;
+  transform: translateY(8px) scale(0.98);
+  filter: blur(1px);
+}
+.kinetic-line:hover {
+  opacity: 0.92;
+  filter: blur(0px);
+}
+
+.fs-controls-idle {
+  opacity: 0.14;
+}
+.fs-controls-idle:hover,
+.fs-controls-idle:focus-within {
+  opacity: 1;
+}
+
+/* ── Night Aurora ambient glow ── */
+html.dark .ambient-radial-glow {
+  background:
+    radial-gradient(ellipse 65% 48% at 18% 15%, rgba(46, 230, 166, 0.085) 0%, rgba(56, 189, 248, 0.03) 45%, transparent 72%),
+    radial-gradient(ellipse 58% 45% at 82% 22%, rgba(139, 92, 246, 0.09) 0%, rgba(232, 121, 249, 0.035) 45%, transparent 72%),
+    radial-gradient(ellipse 60% 45% at 50% 85%, rgba(56, 189, 248, 0.055) 0%, transparent 70%);
+}
+html:not(.dark) .ambient-radial-glow {
+  background:
+    radial-gradient(ellipse 65% 48% at 18% 15%, rgba(13, 148, 136, 0.07) 0%, transparent 65%),
+    radial-gradient(ellipse 58% 45% at 82% 22%, rgba(99, 102, 241, 0.075) 0%, transparent 65%);
+}
+
+/* ── Discover arch carousel ── */
+.arch-stage {
+  perspective: 1400px;
+  transform-style: preserve-3d;
+}
+.arch-card {
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1), opacity 420ms cubic-bezier(0.22, 1, 0.36, 1), border-color 200ms ease-out;
+  will-change: transform, opacity;
+}
+
+/* ── Vinyl surface ── */
+.vinyl-disc-surface {
+  background:
+    radial-gradient(circle at center, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 18%, transparent 19%),
+    repeating-radial-gradient(circle at center, #0e1015 0px, #0e1015 2px, #161820 3px, #0b0c10 4px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+
+/* ── Range slider ── */
+input[type='range'].envy-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 3px;
+  border-radius: 9999px;
+  background: linear-gradient(to right, currentColor var(--fill, 0%), rgba(142, 146, 155, 0.28) var(--fill, 0%));
+  outline: none;
+  cursor: pointer;
+}
+input[type='range'].envy-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 9999px;
+  background: currentColor;
+}
+input[type='range'].envy-slider::-moz-range-thumb {
+  width: 10px;
+  height: 10px;
+  border: 0;
+  border-radius: 9999px;
+  background: currentColor;
+}
+
+/* Progress scrubber */
+.scrubber {
+  position: relative;
+  height: 14px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  touch-action: none;
+}
+.scrubber .scrubber-track {
+  position: relative;
+  width: 100%;
+  height: 4px;
+  border-radius: 9999px;
+  overflow: hidden;
+}
+.scrubber .scrubber-thumb {
+  position: absolute;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  border-radius: 9999px;
+  transform: translateY(-50%) scale(0);
+  transition: transform 150ms ease-out;
+}
+.scrubber:hover .scrubber-thumb,
+.scrubber.is-dragging .scrubber-thumb,
+.scrubber:focus-visible .scrubber-thumb {
+  transform: translateY(-50%) scale(1);
+}
+
+/* p5 canvases never capture layout */
+.p5-host canvas {
+  display: block;
+}
